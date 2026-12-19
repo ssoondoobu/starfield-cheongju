@@ -335,7 +335,7 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&cur!==null)hide()})
 drawMap();
 
 // ---- 가기 전에 볼 것 ----
-document.getElementById('jump').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const el=document.getElementById(b.dataset.go);if(!el)return;if(el.tagName==='DETAILS')el.open=true;go(el,el.id==='maptitle'?null:el)});
+document.getElementById('jump').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const el=document.getElementById(b.dataset.go);if(!el)return;if(cur!==null)hide();if(el.tagName==='DETAILS')el.open=true;go(el,el.id==='maptitle'?null:el)});
 const kst=new Date(new Date().toLocaleString('en-US',{timeZone:'Asia/Seoul'}));
 const ymd=d=>d.getFullYear()*10000+(d.getMonth()+1)*100+d.getDate(),today=ymd(kst);
 const inR=(a,b)=>today>=a&&today<=b;
