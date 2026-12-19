@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>스타필드 빌리지 청주 헤매지 않는 키트: 층별 안내·주차·행사</title>
+<meta name="description" content="스타필드 빌리지 청주 층별 매장, 주차 요금과 무료 조건, 임시주차장, 영업시간, 버스, 날짜별 행사를 한 장에 모은 안내. 매장 이름을 누르면 층과 오픈 할인이 나와요.">
+<meta property="og:title" content="스타필드 빌리지 청주 헤매지 않는 키트">
+<meta property="og:description" content="층별 매장, 주차 요금·무료 조건, 임시주차장, 영업시간, 날짜별 행사를 한 장에. 쑨두부의 공순이식 정리.">
+<meta property="og:type" content="website">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/static/pretendard.css">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#f7f2e9,#141a2b);--card:light-dark(#fffdf9,#1d2438);--ink:light-dark(#1c243a,#eef0f6);--sub:light-dark(#5f6577,#aab0c2);
+--line:light-dark(#e6dccb,#2c3550);--navy:#23386f;--coral:light-dark(#d9503a,#ff7d66);--side:light-dark(#e9ecf4,#252e47)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Pretendard,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;overflow-x:clip}
+header{background:var(--navy);color:#fff;padding:28px 20px 22px}
+.in{max-width:1240px;margin:0 auto}
+header p{margin:0;font-size:14px;color:#c4cce4}
+h1{margin:4px 0 6px;font-size:clamp(30px,5vw,46px);line-height:1.08;font-weight:800}
+.bar{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px;align-items:center}
+.bar input{font:inherit;font-size:16px;padding:10px 14px;border-radius:12px;border:0;width:min(100%,280px);background:#fff;color:#1c243a}
+.tabs{display:flex;gap:6px;flex-wrap:wrap}
+.tabs button{font:inherit;font-size:15px;font-weight:700;min-height:44px;padding:0 16px;border-radius:22px;border:1.5px solid #ffffff55;background:transparent;color:#fff;cursor:pointer}
+.tabs button[aria-pressed=true]{background:#fff;color:var(--navy);border-color:#fff}
+main{padding:20px 16px 40px}
+.wrap{max-width:1240px;margin:0 auto;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,0fr);gap:0;transition:grid-template-columns .45s ease,gap .45s ease}
+.wrap.open{grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:20px}
+.floor{display:grid;grid-template-columns:110px minmax(0,1fr);background:var(--card);border-radius:22px;overflow:hidden;margin-bottom:14px}
+.fl{background:var(--side);display:flex;flex-direction:column;align-items:center;justify-content:flex-start;padding:18px 6px;text-align:center}
+.fl b{font-size:44px;line-height:1;font-weight:900;color:light-dark(var(--navy),#c9d3f2)}
+.fl span{font-size:14px;font-weight:800;color:var(--coral);margin-top:6px}
+.fl small{font-size:13px;color:var(--sub);margin-top:4px}
+.grp{padding:14px 18px 4px}
+.grp h3{margin:0 0 8px;font-size:14px;font-weight:800;display:flex;align-items:center;gap:7px}
+.grp h3 i{width:10px;height:10px;border-radius:50%;display:inline-block}
+.tiles{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px}
+.t{font:inherit;font-size:15px;font-weight:600;min-height:40px;padding:6px 14px;border-radius:20px;border:2px solid transparent;cursor:pointer;transition:transform .15s,opacity .2s}
+.t:hover{transform:translateY(-1px)}
+.t:focus-visible{outline:3px solid var(--coral);outline-offset:2px}
+.t.kid{border-color:#e9a000;border-width:3px}
+.t.sel{border-color:var(--ink)}
+.legend .k{display:inline-block;padding:0 10px;border:3px solid #e9a000;border-radius:12px;font-weight:700;color:var(--ink);margin-left:10px}
+.t.dim{opacity:.25}
+.t .hot{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--coral);margin-left:6px;vertical-align:middle}
+.wrap.open .t{font-size:13px;min-height:34px;padding:4px 10px}
+.wrap.open .fl b{font-size:32px}
+.wrap.open .floor{grid-template-columns:78px minmax(0,1fr)}
+.legend{font-size:13px;color:var(--sub);margin:0 0 12px}
+aside{position:sticky;top:16px;align-self:start;overflow:hidden}
+.panel{background:var(--card);border-radius:22px;padding:24px;opacity:0;transform:translateX(30px);transition:opacity .35s .1s,transform .45s}
+.wrap.open .panel{opacity:1;transform:none}
+.close{float:right;font:inherit;font-size:14px;font-weight:700;min-height:44px;padding:0 16px;border-radius:22px;border:0;background:var(--side);color:var(--ink);cursor:pointer}
+.chip{display:inline-block;font-size:13px;font-weight:800;padding:4px 12px;border-radius:14px;margin-right:6px}
+.panel h2{font-size:clamp(28px,3.4vw,40px);line-height:1.1;margin:14px 0 6px;font-weight:900}
+.where{color:var(--sub);margin:0 0 18px}
+.box{border-top:1px solid var(--line);padding:14px 0}
+.box h4{margin:0 0 6px;font-size:13px;color:var(--sub);font-weight:700}
+.big{font-size:19px;font-weight:700;line-height:1.5}
+.period{display:inline-block;background:var(--navy);color:#fff;font-size:13px;font-weight:700;padding:3px 10px;border-radius:10px;margin-bottom:8px}
+.box ul{margin:0;padding-left:18px}.box li{margin:4px 0}
+.none{color:var(--sub)}
+.same{display:flex;flex-wrap:wrap;gap:6px}
+.same button{font:inherit;font-size:13px;min-height:34px;padding:2px 12px;border-radius:17px;border:1px solid var(--line);background:transparent;color:var(--ink);cursor:pointer}
+footer{max-width:1240px;margin:8px auto 0;padding:0 16px 32px;font-size:13px;color:var(--sub)}
+footer a{color:var(--coral)}
+@media(max-width:760px){
+ .wrap.open{grid-template-columns:minmax(0,1fr) minmax(0,0fr);gap:0}
+ aside{position:fixed;left:0;right:0;bottom:0;top:auto;z-index:5;max-height:78vh;overflow:auto;transform:translateY(105%);transition:transform .4s ease}
+ .wrap.open aside{transform:none}
+ .panel{border-radius:22px 22px 0 0;box-shadow:0 -10px 30px #0004;opacity:1;transform:none}
+ .floor{grid-template-columns:74px minmax(0,1fr)}.fl b{font-size:30px}
+}
+
+.info{max-width:1240px;margin:0 auto 18px}
+.cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.card{background:var(--card);border-radius:18px;padding:16px 18px}
+.card h3{margin:0 0 4px;font-size:13px;color:var(--sub);font-weight:700}
+.card .num{font-size:24px;font-weight:900;line-height:1.25;color:light-dark(var(--navy),#c9d3f2)}
+.card p{margin:4px 0 0;font-size:14px}
+.card small{display:block;margin-top:6px;font-size:12.5px;color:var(--sub);line-height:1.5}
+.card.now{outline:3px solid var(--coral)}
+.fold{background:var(--card);border-radius:18px;margin-top:12px;padding:0 18px}
+.fold summary{cursor:pointer;font-weight:800;font-size:17px;padding:16px 0;min-height:44px;list-style-position:inside}
+.fold summary:focus-visible{outline:3px solid var(--coral);outline-offset:2px}
+.fold .body{padding:0 0 18px}
+.fold table{border-collapse:collapse;width:100%;margin:6px 0 10px;font-size:15px}
+.fold th,.fold td{border-bottom:1px solid var(--line);padding:8px 6px;text-align:left;vertical-align:top}
+.fold th{font-size:13px;color:var(--sub);font-weight:700}
+.fold ul{margin:6px 0;padding-left:18px}.fold li{margin:5px 0}
+.fold .src{font-size:12.5px;color:var(--sub);margin:8px 0 0}
+.calc{display:flex;flex-wrap:wrap;gap:10px;align-items:end;margin:6px 0 10px}
+.calc label{display:flex;flex-direction:column;gap:4px;font-size:13px;color:var(--sub);font-weight:700}
+.calc select{font:inherit;font-size:16px;min-height:44px;padding:6px 10px;border-radius:12px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink)}
+.out{background:var(--side);border-radius:14px;padding:14px 16px;font-size:16px}
+.out b{font-size:26px;font-weight:900;color:var(--coral)}
+.day{display:grid;grid-template-columns:104px minmax(0,1fr);gap:10px;padding:9px 0;border-bottom:1px solid var(--line)}
+.day:last-child{border-bottom:0}
+.day b{font-weight:800}
+.day.past{opacity:.45}
+.day.today{background:var(--side);border-radius:12px;padding:9px 10px;border-bottom:0}
+.day.today b::after{content:" 오늘";color:var(--coral);font-size:12px}
+h2.sec{max-width:1240px;margin:22px auto 10px;font-size:20px;font-weight:900}
+@media(max-width:900px){.cards{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:460px){.cards{grid-template-columns:minmax(0,1fr)}.day{grid-template-columns:84px minmax(0,1fr)}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header><div class="in">
+<p>쑨두부의 공순이식 정리 · 2026년 12월 19일 기준</p>
+<h1>스타필드 빌리지 청주<br>헤매지 않는 키트</h1>
+<p>주차, 영업시간, 날짜별 행사는 바로 아래에, 층별 매장은 그 밑에 있어요. 매장을 누르면 층, 분야, 오픈 할인이 나와요.</p>
+<div class="bar"><input id="q" type="search" placeholder="매장 이름 찾기" aria-label="매장 이름 찾기"><div class="tabs" id="tabs"></div></div>
+</div></header>
+<main><section class="info" aria-label="가기 전에 볼 것">
+<div class="cards">
+<div class="card"><h3>영업시간</h3><div class="num">10:00~22:00</div><small>정식 오픈 뒤 시간(동양일보·충청매일 12/17). 이마트도 10:00~22:00(공식 매장 안내). 매장마다 다를 수 있어요.</small></div>
+<div class="card"><h3>주차 요금</h3><div class="num">10분 500원</div><small>하루 최대 30,000원. 2만원 이상 사면 1~4시간 무료(공식 주차 안내, 12/19 확인).</small></div>
+<div class="card" id="tmp"><h3>오늘 임시주차장</h3><div class="num" id="tmpn">날짜 확인 중</div><small id="tmps">율량주차타워 12/18~27·1/1~3, 신흥고 12/19~20·12/26~27·1/2~3</small></div>
+<div class="card"><h3>버스 정류장</h3><p><b>동양일보.엔포드호텔.스타필드빌리지</b></p><small>101, 105, 109(급행), 111, 112, 114, 115, 500, 512, 813, 844, 851, 852, 871, 915 (공식 오시는 길, 12/19 확인)</small></div>
+</div>
+
+<details class="fold" open><summary>주차비 얼마 나올까 (공순이식 계산기)</summary><div class="body">
+<div class="calc">
+<label>오늘 산 금액<select id="buy"><option value="0">2만원 미만</option><option value="1">2만원 이상 ~ 3만원 미만</option><option value="2">3만원 이상 ~ 5만원 미만</option><option value="3">5만원 이상 ~ 7만원 미만</option><option value="4">7만원 이상</option></select></label>
+<label>머문 시간<select id="stay"></select></label>
+</div>
+<div class="out" id="out" aria-live="polite"></div>
+<table><tr><th>당일 구매 금액(쇼핑몰·이마트)</th><th>무료 주차</th></tr>
+<tr><td>2만원 이상 ~ 3만원 미만</td><td>1시간</td></tr><tr><td>3만원 이상 ~ 5만원 미만</td><td>2시간</td></tr>
+<tr><td>5만원 이상 ~ 7만원 미만</td><td>3시간</td></tr><tr><td>7만원 이상</td><td>4시간</td></tr></table>
+<ul>
+<li>요금은 10분당 500원, 하루 최대 30,000원(당일 기준)이에요.</li>
+<li>안내에 "상업시설 간 영수증 중복할인 가능"이라고 적혀 있어요. 영수증은 다 챙기세요.</li>
+<li>계산기는 위 표만 넣은 제 계산이에요. 아무것도 안 사고 잠깐 들를 때 무료 시간이 있는지, 정산을 어디서 하는지는 공식 안내에 없어요.</li>
+</ul>
+<p class="src">출처: 스타필드 빌리지 청주 공식 홈페이지 주차 안내·FAQ (2026년 12월 19일 확인)</p>
+</div></details>
+
+<details class="fold"><summary>주차장 어디로 들어가나</summary><div class="body">
+<ul>
+<li><b>큰길 쪽 모서리 입구는 호텔 전용(B2)</b>이에요. 쇼핑하러 온 차가 들어가면 요금이 따로 붙어요.</li>
+<li><b>쇼핑몰 지하주차장(B1~B2)</b> 입구는 건물 뒤편이에요. 신흥고 쪽 길에서 건물과 야외주차 A 사이로 들어가고, 나오는 곳은 따로 있어요.</li>
+<li><b>야외주차 A·B·C</b>는 건물 뒤편이에요. C는 신흥고 쪽 길 건너편이에요.</li>
+<li><b>임시주차장</b>은 율량주차타워(12/18~12/27, 1/1~1/3, 10:00~22:00)와 신흥고등학교(12/19~20, 12/26~27, 1/2~3, 10:00~17:00)예요. 주차 안내 직원에게 영수증을 보여 달라고 적혀 있어요.</li>
+<li>주차장이 혼잡하면 현장 안내에 따라 임시주차장으로 보낸다고 해요(공식 FAQ).</li>
+<li>자체 주차 공간은 경찰 파악으로 약 950면이에요(충청일보 12/16). 프리오픈 날엔 평일 낮에도 진입 대기 줄이 생겼다고 해요(충청투데이 12/17).</li>
+</ul>
+<p class="src">공식 주차 안내도를 보고 글로 옮긴 거예요. 직접 대 보고 쓴 건 아니에요. (2026년 12월 19일 확인)</p>
+</div></details>
+
+<details class="fold"><summary>날짜별 행사</summary><div class="body" id="days"></div></details>
+
+<details class="fold"><summary>쉬는 날, 오는 길, 반려동물</summary><div class="body">
+<ul>
+<li><b>이마트 쉬는 날:</b> 12월 23일(수), 2027년 1월 13일(수), 1월 27일(수). 청주 대형마트 의무휴업일(둘째·넷째 수요일) 기준이고, 공식 휴무 공지는 아직 없어요.</li>
+<li><b>차로 올 때(공식 안내):</b> 청주국제공항·오창IC·청주IC 쪽은 주성사거리에서 우회전, 청주역 쪽은 봉명사거리를 지나 율량교사거리에서 좌회전.</li>
+<li><b>반려동물:</b> 동반 출입이 되는 곳이에요. 목줄이나 케이지가 있어야 하고, 매장마다 다를 수 있어요(공식 FAQ).</li>
+<li><b>주소:</b> 충북 청주시 청원구 충청대로 114</li>
+</ul>
+<p class="src">출처: 공식 홈페이지 오시는 길·FAQ (2026년 12월 19일 확인)</p>
+</div></details>
+</section>
+<h2 class="sec">층별 매장 안내</h2>
+<div class="wrap" id="wrap">
+<section id="map" aria-label="층별 매장"></section>
+<aside aria-live="polite"><div class="panel" id="panel"></div></aside>
+</div></main>
+<footer>주차·영업시간·오는 길은 스타필드 빌리지 청주 공식 홈페이지(2026년 12월 19일 확인)와 기사를 옮긴 것이고, 직접 가서 대 보고 쓴 건 아니에요. 층별 목록은 오픈 팜플렛과 공식 층별안내(12/17 확인)를 맞춰 묶은 것이라 실제 매장 배치 그림은 아니에요. 현장 위치나 행사는 바뀔 수 있어요. LG전자 베스트샵은 시선뉴스(12/15), 무인양품·유니클로 오픈 시기는 신세계 보도자료(12/17), 이마트 쉬는 날은 청주시 대형마트 의무휴업일(둘째·넷째 수요일) 기준. 블로그: <a href="https://blog.naver.com/ssoondoobu">쑨두부</a></footer>
+<script>
+{
+const CAT={
+ mart:['마트·생활','#2a4a9a'],kids:['키즈','#c98a00'],life:['생활·뷰티','#c9487a'],food:['먹거리·디저트','#d9503a'],fac:['편의시설','#1f8c80'],
+ cult:['문화·가전·뷰티','#7a5cc4'],fash:['패션','#2f7fc4'],acc:['잡화·주얼리','#9a6638'],cafe:['카페','#d9503a'],play:['놀이·서점·쇼핑','#4f9a45'],dine:['식당','#d9503a'],park:['주차','#808494']};
+const FL=[['2F','밥 먹고 노는 층',['play','dine']],['1F','패션·카페 층',['fash','acc','cult','cafe']],['B1','장보기·키즈·간식',['mart','kids','life','food','fac']],['주차','어디에 대나',['park']]];
+const S=[
+['액티브아레나','2F','play','12/17~12/31','이용권 20%, 가족 4인 이상은 30%',['가족 4인 30%는 2027년 2월 28일까지']],
+['휘게문고','2F','play'],['토이플러스','2F','play','12/17~12/20','장난감·인형류 12%'],
+['ABC마트','2F','play','12/17~12/31','1족 10%, 2족 이상 20%',['멤버십 회원은 1만원 추가(관심매장 등록·마케팅 수신 동의 시)']],
+['아그라·노야·번아웃','2F','dine','12/17~12/23','아그라 세트 10%, 노야 프리미엄 세트 10%'],
+['갓덴스시','2F','dine','12/17~12/23','식사 금액 20%'],['서리재','2F','dine','12/17~12/31','차림 메뉴 10%',['공식 층별안내엔 "예정"으로 떠 있어요(12/17 확인). 보도자료엔 연내 오픈 예정이라고 나와요. 가기 전에 열었는지 확인하세요']],
+['오크타운 바베큐 하우스','2F','dine'],['포시즌키친','2F','dine'],
+['GATE9 mood','2F','dine','12/17~12/23','네이버플레이스나 구글맵 리뷰 쓰면 10%'],['화화돈','2F','dine','12/17~12/23','우동 전 메뉴 10%'],
+['스튜디오톰보이','1F','fash','12/17~12/31','25/26FW 20% + 추가 10%'],
+['프로젝트엠','1F','fash','12/17~12/31','겨울 신상품 1+1(아우터 제외)',['사계절 베이직 셋업 259,900→99,900원','여성 덕다운 점퍼 259,900→59,900원(특가 100개 한정)']],
+['르니앤맥코이','1F','fash','12/17~12/20, 12/25~12/31','전 품목 30% + 추가 10%'],
+['마리떼프랑소와저버','1F','fash','12/17~12/31','26FW 전 상품 10%'],['알지오지아','1F','fash','12/17~2027/1/3','2026년 제품 40%'],
+['지오다노','1F','fash','12/17~12/31','다운·베스트 특가',['남성 퀼팅베스트 43,800→29,000원(200개 한정)','여성 다운 베스트 59,800→30,000원(300개)','여성 다운 재킷 79,800→50,000원(300개)','울 머플러·여성 바라클라바·굿 에너지 에코백 각 1,000원(각 100개)']],
+['SOUP','1F','fash','12/17~12/27','26FW 30%',['덕다운 패딩 169,000→79,000원(30매)','캐시미어 혼방 코트 399,000→179,000원(30매)']],
+['젝시믹스','1F','fash','12/17~12/31','26FW 20%'],['메종블랑쉬','1F','fash','12/17~12/23','26FW 10%'],
+['로이드','1F','acc','12/17~12/31','골드·실버 제품과 시계 20%'],['미니골드','1F','acc','12/17~12/31','멤버십 신규 가입 10%, 2개 이상 사면 5% 추가'],
+['금강','1F','acc','12/17~12/31','10만·20만원 이상 사면 1만·2만원 할인'],['발리스윗','1F','acc','12/17~12/31','신상품 최대 40%',['스웨이드 호보백 98,000→49,000원']],
+['스트림 아이웨어','1F','acc',null,null,['12/18~12/20 이 매장 앞에서 캐릭터 풍선 이벤트(18일 핑크퐁, 19일 피카츄, 20일 하츄핑)','몰에서 찍은 사진을 #스타필드빌리지청주 해시태그로 SNS에 올리면 매일 선착순 1,000명, 어린이만, 1인 1회']],
+['스킨밴드','1F','acc','12/17~12/31','2만원 이상 사면 강화유리 50%'],
+['타이니빌','1F','acc','12/17~12/31','하루 선착순 10명 전 품목 50%(1인 1개)',['1만원 이상 사면 1천원 할인']],
+['북라운지','1F','cult',null,null,['크리스마스 트리가 서는 곳','키즈 공연 오후 2시·5시: 12/19 풍선쇼, 12/26 마술쇼, 1/2 드로잉 매직쇼, 1/9 벌룬쇼','공연은 무료, 예약 없이 현장 입장이에요. 음식·음료는 안 돼요','12/25(금) 오후 2시 크리스마스 캐롤·키즈 OST 콘서트','클래스콕 클래스 12/20~1/20 매주 수·일, 회차당 12명, 그날 1만원 이상 영수증 필요']],
+['무인양품','1F','cult',null,null,['2027년 상반기에 열어요. 지금은 없어요(신세계 보도자료 12/17).'],1],
+['LG전자 베스트샵','1F','cult','12/17~12/31','최대 35%(여러 품목 구매와 제휴카드 적용 시)',['기사 기준 12/18~31 사전예약, 2027년 1월 1일부터 본행사','상담 예약 후 구매 선착순 100명 실리콘 키친툴 7종','"최대 몇 %"는 매장에서 실제 가격 보고 판단하기']],
+['올리브영','1F','cult'],
+['유니클로','1F','cult',null,null,['2027년 상반기에 열어요. 지금은 없어요(신세계 보도자료 12/17).'],1],
+['스타벅스','1F','cafe'],['가드니아','1F','cafe'],
+['이마트 동청주점','B1','mart','12/18부터, 소진 시까지','오픈 사은품 5종(받는 곳: B1 고객만족센터)',['3만원 이상: 고래잇 타포린 장바구니(20,000개)','이마트앱 신규 가입 + 단골점포 동청주점 설정: 물티슈 100매(5,000개)','삼성·신한카드 5만원 이상(신한 BC 제외): 신라면 1봉 5개입(5,000개)','1차 12/18~23, 2차 12/24~30 각 10만원 이상: e머니 5,000점씩, 둘 다 하면 5,000점 더(사용 1/7~1/20)','7만원 이상 + 앱 스탬프 2·3회: 미용티슈·키친타월(1,000·500개)','영업시간 10:00~22:00(공식 매장 안내)','쉬는 날: 12/23(수), 2027년 1/13(수), 1/27(수). 청주 대형마트 의무휴업일 기준이고 공식 휴무 공지는 아직 없어요']],
+['다이소','B1','mart'],
+['신세계팩토리스토어','B1','mart','12/17~12/31','몽클레르 10%, 브룩스브라더스·베네통키즈·클리브랜드 등 20%',['47브랜드 모자 35,000→25,000원(100개)','CK언더웨어 남성 드로즈 3PK 49,000→29,000원(100매)']],
+['자주(JAJU)','B1','mart','12/17~12/31','파자마·이불 특가',['남녀 플란넬 파자마 세트 59,900→39,900원','극세사 피치스킨 차렵이불 SS 39,900→29,900원, D 49,900→39,900원']],
+['아이러브제이','B1','kids','12/17~12/31','겨울 아동복 특가',['퍼카라 방모 코트 218,000→89,800원','레인보우 미니라이트 원피스 62,800→31,400원','별토끼 니트 카디건 78,800→55,200원']],
+['리고리티','B1','kids','12/17~12/27','크리스마스 퀸스노우 드레스 119,000→79,000원',['수면세트 34,900→30,900원','아동 체크 점퍼 32,900→29,900원']],
+['탑텐키즈','B1','kids','12/17~12/27','15만원 이상 사면 2만원 할인'],
+['디즈니베이비','B1','kids','12/17~12/27','26년 겨울 정상가 의류·용품 10만원 이상 10%'],
+['크록스','B1','kids','12/17~12/31','신발 10~30%, 가방 20%',['지비츠 3·5개 이상 20·30%','10만·15만·20만원 이상 5천·1만·2만원 추가 할인(중복 불가)']],
+['유니끄','B1','kids'],
+['The짱죽베이비밀','B1','kids','12/17~12/31','정기배송 20%, 과자·아기음료 20%'],
+['풀리오','B1','life'],
+['헤른','B1','life','12/17~12/31','양모 전 품목 40%',['그로우 밍크 블랭킷 88,000→69,000원','체크마린 블랭킷 38,000→25,000원(150×200cm)']],
+['마켓틸다','B1','life','12/17~12/31','수입 주방·욕실용품 40~60%'],
+['블라우풍트','B1','life','12/17~12/31','이어폰·보조배터리 1,000~3,000원 특가',['유선 이어폰 9,900→1,000원(500개)','20000mAh 보조배터리 14,900→3,000원(60개)','블루투스 이어폰 24,900→3,000원(50개)']],
+['SKT','B1','life'],
+['스페이스뷰티','B1','life','12/17~2027/1/16','시그니처 체험 200,000→99,000원',['AI 바디 측정 + 피트니스돔 + 1:1 상담']],
+['더손결네일앤페디','B1','life','12/17~2027/1/16','서비스 이용 시 30%, 동반 고객 1+1(손·페디 원컬러 등)'],
+['고호재','B1','food'],['더크림베이글스','B1','food','12/17~12/23','전 메뉴 20%'],['육거리만두','B1','food'],['앤티앤스 프레즐','B1','food'],['백미당','B1','food'],
+['위니비니','B1','food','12/17~2027/1/17','젤리 대용량 특가',['젤리빈·젤리볼 대용량 패키지 25,000→8,900원(각 200개)','산리오캐릭터즈 스위트하우스 25,000→7,900원(180개)']],
+['공차','B1','food'],
+['고객센터','B1','fac',null,null,['삼성·NH농협카드 F&B 1만원 이용권(12/17~12/27): 비회원은 당일 영수증 들고 여기로','쇼핑몰에서 10만원 이상(대상 브랜드 합산), BC·법인·선불·충전·GIFT 카드 제외, 하루 1회','이용권은 12월 27일까지만 사용','이마트·다이소·올리브영·스타벅스 등은 합산 대상 브랜드 목록에 없어요']],
+['유아휴게실','B1','fac',null,null,['크기와 이용 조건은 아직 못 봤어요']],['유모차 서비스','B1','fac'],
+['키즈그라운드','B1','fac',null,null,['다른 블로그 목록에서 지하 1층으로 나와요. 이용 조건은 아직 못 봤어요']],
+['지하 주차장 B1~B2','주차','park',null,null,['입구는 건물 뒤편, 신흥고 쪽 길에서 건물과 야외주차 A 사이로 들어가요','들어가는 곳과 나오는 곳이 따로예요','10분당 500원, 하루 최대 30,000원. 2만원 이상 사면 1~4시간 무료']],
+['야외 주차장 A·B·C','주차','park',null,null,['건물 뒤편에 세 곳이에요. A와 B는 안쪽 길에서 마주 보고 들어가요','C는 신흥고 쪽 길 건너편이에요','요금과 무료 조건은 지하 주차장과 같은 표예요']],
+['임시 주차장','주차','park',null,null,['율량주차타워: 12/18~12/27, 1/1~1/3, 10:00~22:00','신흥고등학교: 12/19~20, 12/26~27, 1/2~3, 10:00~17:00','주차 안내 직원에게 영수증을 보여 달라고 적혀 있어요','주차장이 혼잡하면 현장 안내에 따라 이쪽으로 보낸다고 해요(공식 FAQ)']],
+['B2 호텔 전용 주차장','주차','park',null,null,['큰길 쪽 건물 모서리에 보이는 입구예요','쇼핑하러 온 차가 여기로 들어가면 요금이 따로 붙어요(공식 주차 안내)']]
+].map(([n,f,c,d,b,x,later])=>({n,f,c,d,b,x:x||[],later}));
+const GIFT={"ABC마트": ["12/17~12/31 · 20만원 이상 사면 타포린백(300개)"], "르니앤맥코이": ["소진 시까지 · 이너티셔츠 29,900원, 니트 39,900원, 점퍼 59,900원 특가(품목별 100개)"], "마리떼프랑소와저버": ["소진 시까지 · 10만원 이상 리유저블백(100개), 15만원 이상 쇼퍼백 키링(50개)"], "메종블랑쉬": ["12/24~12/31 · 구매 고객 전원 데일리삭스(100개), 8만원 이상 스크래치 복권(40개), 10만·20만원 이상 5천·1만원 쿠폰, 겨울 아우터 79,000원"], "스튜디오톰보이": ["소진 시까지 · 10만원 이상 양말(200개)"], "알지오지아": ["소진 시까지 · 15만원 이상 스타벅스 커피 쿠폰(100매)"], "젝시믹스": ["소진 시까지 · 7만원 이상 넥워머(100개), 12만원 이상 패딩 바라클라바(40개)"], "지오다노": ["12/17~12/31 · 10만원 이상 플리스 담요(100개)"], "프로젝트엠": ["소진 시까지 · 10만원 이상 키캡 키링(100개)"], "SOUP": ["소진 시까지 · 15만원 이상 2D 마스크 1박스(100개)"], "금강": ["소진 시까지 · 드레스화 사면 구두약 또는 왁스(50개)"], "미니골드": ["소진 시까지 · 50만원 이상 미니버니 인형(50개), 2개 모델 14K→18K 업그레이드"], "발리스윗": ["12/17~12/20 · 5만원 이상 키링(100개)"], "신세계팩토리스토어": ["12/17~12/31 · 10만원 이상 비니·양말·캔디(300개). 해피버스 전 품목 12,900원, PGA TOUR&LPGA 큐롯·바지·벨트 3,000원, 머렐 점퍼·재킷 5,000원, 험머 점퍼·재킷 9,000원, 팬콧키즈·지프키즈·예일·하버드키즈 맨투맨·바지 10,000원"], "크록스": ["소진 시까지 · 15만원 이상 리유저블백 선착순 40명, 구매 고객 양말 또는 팩 지비츠 선착순 100명"], "토이플러스": ["12/17~12/20 · 오픈런 매일 선착순 25명 피너츠 키링(신규 회원가입), 구매 고객 전원 인형뽑기 체험, 5만원 이상 사고 스톱워치 7.77초 맞추면 신세계백화점 상품권 5만원(10명 한정, 영수증 1장당 1회)", "소진 시까지 · 인형 네임택 선착순 100명, 산리오 럭키박스 24,900원(50개). 12/21~2/28엔 신규 회원 5만원 이상 1만원 할인 쿠폰"], "디즈니베이비": ["12/17~12/31 · 7만원 이상 양말(100개). 15만원 이상 미키&미니 슬리퍼(26개)는 12/17~12/20"], "리고리티": ["12/17~12/27 · 3만원 이상 크리스마스 바퀴풍선, 매일 선착순 100명"], "아이러브제이": ["12/17~12/31 · 구매 고객 전원 리유저블백, 10만원 이상 플리스 조끼&가방 세트(50개), 멤버십 신규 가입 후 5만원 이상 7% 쿠폰"], "유니끄": ["12/17~12/31 · 4종·6종 골라 담기 세트 사면 본품 1개 더, 리유저블백(1인 1일 1회, 1,000개)"], "탑텐키즈": ["소진 시까지 · 7만원 이상 리유저블백(500개), 10만원 이상 블랭킷(200개)"], "The짱죽베이비밀": ["12/17~12/31 · 음료 3종 1+1(1잔만 사면 30%), 프리미엄 이유식·맘마짱·스파우트 웰빙죽 4+1, 11+3"], "타이니빌": ["소진 시까지 · 타이머 7초 맞추면 중대형 피규어 랜덤, SNS 팔로우 인증하면 캐릭터 키링"], "위니비니": ["소진 시까지 · 3만원 이상 우산(75개), 구매 고객 전원 슈가프리 롤리팝(600개)"], "올리브영": ["소진 시까지 · 올리브 멤버스 4만원 이상 리유저블백 선착순 500개"], "휘게문고": ["12/17~12/31 · 3만원 이상 에코백 선착순 300명"], "자주(JAJU)": ["12/17~12/31 · 5만원 이상 에코백(300개), 10만원 이상 타포린백(200개)"], "헤른": ["12/17~12/31 · 20만원 이상 세탁망(100장), 30만원 이상 실크다운 베개솜(30개)"], "풀리오": ["소진 시까지 · 20만원 이상 EMS 마사지기, 마사지체어 사면 담요(품목별 100개)"], "LG전자 베스트샵": ["12/17~12/31 · 600만원 이상 진공 냄비 5L, 1,200만원 이상 후라이팬 3종"], "더손결네일앤페디": ["12/17~2027/1/16 · 회원권 사면 스페이스뷰티 이용 상품권(10% 상당), 방문 고객 1만원 쿠폰(다시 와서 5만원 이상 시술할 때), 회원권 적립 5%→10%"], "스페이스뷰티": ["12/17~2027/1/16 · 방문 고객 5만원 쿠폰(다음 방문 때, 구매 안 해도 줌)"], "스타벅스": ["소진 시까지 · 푸드 포함 2만원 이상 로고 머그(Tall) 선착순 300개"], "고호재": ["12/18~12/24 · 2만원 이상 한과 꾸러미(하루 50개), 다과 한상 1인 주문하면 다과반상 1인 쿠폰", "12/24~12/31 · 키즈메뉴 주문하면 종이 익선관(하루 15개)"], "공차": ["12/17~12/31 · 음료 2잔 이상 사면 100% 당첨 뽑기(미피 텀블러 등)"], "더크림베이글스": ["12/24~12/27 · 1만원 이상 플레인 베이글 1개"], "백미당": ["12/17~12/20 · 구매 고객 우유 아이스크림 또는 아메리카노 50% 쿠폰(12/31까지 사용)"], "앤티앤스 프레즐": ["12/17~12/31 · 13,000원 이상 레몬에이드 또는 아메리카노 1잔"], "육거리만두": ["12/17~12/31 · 5판 주문하면 반 판, 10판 주문하면 한 판 더"], "GATE9 mood": ["소진 시까지 · 6만원 이상 식사하면 쿠폰북(테이블당 1권)"], "오크타운 바베큐 하우스": ["12/17~12/23 · 플래터 주문하면 생맥주 2잔(테이블당 1회), 스크래치 쿠폰"], "아그라·노야·번아웃": ["12/17~12/23 · 번아웃: 버거번 세트 주문하면 코울슬로 또는 피땅콩"], "포시즌키친": ["12/17~12/31 (12/24·25 제외) · 7만원 이상 논알콜 와인(하루 5팀), 10만원 이상 샤인로제 선물세트 또는 뱅쇼(하루 10팀), 네이버 플레이스 리뷰 쓰면 트러플 오일 감자튀김"]};
+const VOUCHER=new Set(["고호재", "더크림베이글스", "백미당", "앤티앤스 프레즐", "위니비니", "육거리만두", "The짱죽베이비밀", "가드니아", "GATE9 mood", "서리재", "아그라·노야·번아웃", "오크타운 바베큐 하우스", "포시즌키친", "화화돈"]);
+S.forEach(s=>{s.g=GIFT[s.n]||[];s.v=VOUCHER.has(s.n)});
+const esc=s=>String(s).replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+const tint=(h,a)=>{const n=parseInt(h.slice(1),16),r=n>>16,g=n>>8&255,b=n&255;return `rgb(${Math.round(r+(255-r)*a)},${Math.round(g+(255-g)*a)},${Math.round(b+(255-b)*a)})`};
+const dark=h=>{const n=parseInt(h.slice(1),16);return `rgb(${(n>>16)*.6|0},${(n>>8&255)*.6|0},${(n&255)*.6|0})`};
+const map=document.getElementById('map'),wrap=document.getElementById('wrap'),panel=document.getElementById('panel'),q=document.getElementById('q'),tabs=document.getElementById('tabs');
+let cur=null,floor='전체';
+const KID=new Set(['액티브아레나','토이플러스','북라운지','아이러브제이','리고리티','탑텐키즈','디즈니베이비','크록스','유니끄','The짱죽베이비밀','키즈그라운드','유아휴게실','유모차 서비스']);
+function count(f){return S.filter(s=>s.f==f&&!['fac','park'].includes(s.c)&&s.n!=='북라운지'&&!s.later).length}
+function drawMap(){
+ map.innerHTML='<p class="legend">빨간 점 = 오픈 할인·행사 정보 있음 <span class="k">노란 테두리</span> = 아이랑 들르기 좋은 곳</p>'+FL.filter(([f])=>floor=='전체'||floor==f).map(([f,tag,cats])=>`<div class="floor"><div class="fl"><b>${f}</b><span>${f=='주차'?'4곳':count(f)+'곳'}</span><small>${tag}</small></div><div>${cats.map(c=>`<div class="grp"><h3><i style="background:${CAT[c][1]}"></i><span style="color:${CAT[c][1]}">${CAT[c][0]}</span></h3><div class="tiles">${S.map((s,i)=>[s,i]).filter(([s])=>s.f==f&&s.c==c).map(([s,i])=>`<button class="t${KID.has(s.n)?' kid':''}${cur===i?' sel':''}" data-i="${i}" style="background:${s.later?'transparent':tint(CAT[c][1],.84)};color:${s.later?'var(--sub)':dark(CAT[c][1])};${s.later?'border:2px dashed var(--line)':''}">${esc(s.n)}${s.later?' · 27년 상반기':''}${!s.later&&(s.b||s.x.length||s.g.length||s.v)?'<span class="hot" aria-label="정보 있음"></span>':''}</button>`).join('')}</div></div>`).join('')}</div></div>`).join('');
+ filter();
+}
+function filter(){const v=q.value.trim().toLowerCase();map.querySelectorAll('.t').forEach(b=>b.classList.toggle('dim',!!v&&!S[b.dataset.i].n.toLowerCase().includes(v)))}
+function show(i){
+ cur=i;const s=S[i],[cl,col]=CAT[s.c];
+ const same=S.map((t,j)=>[t,j]).filter(([t,j])=>t.f==s.f&&t.c==s.c&&j!==i);
+ panel.innerHTML=`<button class="close" id="x">닫기</button><span class="chip" style="background:var(--navy);color:#fff">${s.f}</span>${s.f=='주차'?'':`<span class="chip" style="background:${tint(col,.84)};color:${dark(col)}">${cl}</span>`}${KID.has(s.n)?'<span class="chip" style="background:#fff3d1;color:#7a5200;border:2px solid #e9a000">아이랑</span>':''}
+ <h2>${esc(s.n)}</h2><p class="where">${s.f=='주차'?'주차 안내':s.f+' '+cl}${s.later?' · 2027년 상반기 오픈 예정':''}</p>
+ ${['fac','park'].includes(s.c)||s.later?'':`<div class="box"><h4>오픈 할인</h4>${s.b?`<span class="period">${esc(s.d)}</span><div class="big">${esc(s.b)}</div>`:'<div class="none">팜플렛에 따로 나온 오픈 할인은 없어요.</div>'}</div>`}
+ ${s.g.length?`<div class="box"><h4>오픈 증정 행사 (물량이 떨어지면 끝나요)</h4><ul>${s.g.map(t=>`<li>${esc(t)}</li>`).join('')}</ul></div>`:''}
+ ${s.v?'<div class="box"><h4>카드 이용권</h4><div>삼성·NH농협카드 F&amp;B 1만원 이용권을 쓸 수 있는 곳이에요(12/27까지).</div></div>':''}
+ ${s.x.length?`<div class="box"><h4>${s.b?'더 알아 둘 것':'알아 둘 것'}</h4><ul>${s.x.map(t=>`<li>${esc(t)}</li>`).join('')}</ul></div>`:''}
+ ${same.length?`<div class="box"><h4>${s.f=='주차'?'다른 주차장':'같은 층 '+cl}</h4><div class="same">${same.map(([t,j])=>`<button data-i="${j}">${esc(t.n)}</button>`).join('')}</div></div>`:''}`;
+ wrap.classList.add('open');
+ map.querySelectorAll('.t').forEach(b=>b.classList.toggle('sel',+b.dataset.i===i));
+ document.getElementById('x').focus({preventScroll:true});
+}
+function hide(){const was=cur;cur=null;wrap.classList.remove('open');map.querySelectorAll('.t').forEach(b=>b.classList.remove('sel'));const b=map.querySelector(`.t[data-i="${was}"]`);if(b)b.focus({preventScroll:true})}
+tabs.innerHTML=['전체','2F','1F','B1','주차'].map(f=>`<button aria-pressed="${f=='전체'}">${f}</button>`).join('');
+tabs.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;floor=b.textContent;tabs.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));drawMap()});
+map.addEventListener('click',e=>{const b=e.target.closest('.t');if(b)show(+b.dataset.i)});
+panel.addEventListener('click',e=>{if(e.target.id==='x')return hide();const b=e.target.closest('.same button');if(b)show(+b.dataset.i)});
+q.addEventListener('input',()=>{const v=q.value.trim();if(v){const hit=S.find(s=>s.n.toLowerCase().includes(v.toLowerCase()));if(hit&&floor!=='전체'&&hit.f!==floor){floor='전체';tabs.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x.textContent==='전체'));drawMap()}}filter()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&cur!==null)hide()});
+drawMap();
+
+// ---- 가기 전에 볼 것 ----
+const kst=new Date(new Date().toLocaleString('en-US',{timeZone:'Asia/Seoul'}));
+const ymd=d=>d.getFullYear()*10000+(d.getMonth()+1)*100+d.getDate(),today=ymd(kst);
+const inR=(a,b)=>today>=a&&today<=b;
+{
+ const tower=inR(20261218,20261227)||inR(20270101,20270103);
+ const school=[20261219,20261220,20261226,20261227,20270102,20270103].includes(today);
+ const n=document.getElementById('tmpn'),t=document.getElementById('tmps'),c=document.getElementById('tmp');
+ const md=`${kst.getMonth()+1}/${kst.getDate()}`;
+ if(today>20270103){n.textContent='운영 끝';t.textContent='임시주차장은 2027년 1월 3일까지였어요.'}
+ else if(tower||school){c.classList.add('now');n.textContent=tower&&school?'두 곳 열어요':'한 곳 열어요';
+  t.textContent=`오늘(${md}) ${[tower?'율량주차타워 10:00~22:00':'',school?'신흥고등학교 10:00~17:00':''].filter(Boolean).join(', ')}. 주차 안내 직원에게 영수증을 보여 주세요.`}
+ else{n.textContent='오늘은 없어요';t.textContent=`오늘(${md})은 운영일이 아니에요. 율량주차타워 12/18~27·1/1~3, 신흥고 12/19~20·12/26~27·1/2~3.`}
+}
+{
+ const buy=document.getElementById('buy'),stay=document.getElementById('stay'),out=document.getElementById('out');
+ for(let m=30;m<=600;m+=30){const o=document.createElement('option');o.value=m;o.textContent=(m>=60?Math.floor(m/60)+'시간':'')+(m%60?' 30분':'');if(m==180)o.selected=true;stay.appendChild(o)}
+ const won=n=>n.toLocaleString('ko-KR')+'원';
+ function calc(){const free=+buy.value*60,m=+stay.value,over=Math.max(0,m-free),fee=Math.min(30000,Math.ceil(over/10)*500);
+  out.innerHTML=`예상 주차비 <b>${won(fee)}</b><br>${free?`무료 ${free/60}시간을 빼고 `:'구매 금액별 무료 시간이 없어서 '}${over?`${Math.floor(over/60)?Math.floor(over/60)+'시간 ':''}${over%60?over%60+'분 ':''}치를 10분당 500원으로 계산했어요.`:'낼 요금이 없어요.'}${fee==30000?' 하루 최대 요금이에요.':''}`}
+ buy.addEventListener('change',calc);stay.addEventListener('change',calc);calc();
+}
+{
+ const D=[
+ [20261217,20261231,'12/17~','브랜드별 오픈 할인·증정 행사. 끝나는 날은 매장마다 달라요(매장을 눌러 보세요)'],
+ [20261217,20261227,'12/17~12/27','삼성·NH농협카드로 10만원 이상(대상 브랜드 합산) 사면 F&B 1만원 이용권. 모든 BC카드 제외'],
+ [20261218,20261230,'12/18~','이마트 오픈 사은품 5종(소진 시까지), e머니 1차 12/18~23, 2차 12/24~30'],
+ [20261218,20261220,'12/18~12/20','캐릭터 풍선(18일 핑크퐁, 19일 피카츄, 20일 하츄핑). 어린이만, 매일 선착순 1,000명'],
+ [20261219,20261219,'12/19(토)','키즈 공연 풍선쇼, 오후 2시·5시, 1F 북라운지. 무료, 예약 없음'],
+ [20261220,20270120,'12/20~1/20','클래스콕 클래스, 매주 수·일. 회차당 12명, 그날 1만원 이상 영수증 필요'],
+ [20261223,20261223,'12/23(수)','이마트 쉬는 날(의무휴업일 기준)'],
+ [20261225,20261225,'12/25(금)','크리스마스 캐롤·키즈 OST 콘서트, 오후 2시, 1F 북라운지'],
+ [20261226,20261226,'12/26(토)','키즈 공연 마술쇼, 오후 2시·5시, 1F 북라운지'],
+ [20261227,20261227,'12/27(일)','카드 이용권 마지막 날. SOUP·탑텐키즈·디즈니베이비·리고리티 할인도 이날까지'],
+ [20261231,20261231,'12/31(목)','브랜드 할인 대부분이 끝나는 날'],
+ [20270102,20270102,'1/2(토)','키즈 공연 드로잉 매직쇼, 오후 2시·5시'],
+ [20270109,20270109,'1/9(토)','키즈 공연 벌룬쇼, 오후 2시·5시'],
+ [20270113,20270113,'1/13(수)','이마트 쉬는 날(의무휴업일 기준)'],
+ [20270127,20270127,'1/27(수)','이마트 쉬는 날(의무휴업일 기준)']];
+ document.getElementById('days').innerHTML=D.map(([a,b,l,t])=>`<div class="day${today>b?' past':''}${a==b&&today==a?' today':''}"><b>${l}</b><span>${esc(t)}</span></div>`).join('')+'<p class="src">출처: 공식 홈페이지 이벤트(12/17·12/19 확인), 오픈 팜플렛. 지난 날짜는 흐리게 보여요.</p>';
+}
+}
+</script>
+</body>
+</html>
