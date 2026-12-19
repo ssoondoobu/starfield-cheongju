@@ -10,10 +10,13 @@
 <meta property="og:type" content="website">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/static/pretendard.css">
 <style>
+:root{color-scheme:light;--bg:#f7f2e9;--card:#fffdf9;--ink:#1c243a;--sub:#5f6577;--line:#e6dccb;--navy:#23386f;--coral:#d9503a;--side:#e9ecf4;--navyink:#23386f}
+@supports (color:light-dark(#000,#fff)){
 :root{color-scheme:light dark;
 --bg:light-dark(#f7f2e9,#141a2b);--card:light-dark(#fffdf9,#1d2438);--ink:light-dark(#1c243a,#eef0f6);--sub:light-dark(#5f6577,#aab0c2);
---line:light-dark(#e6dccb,#2c3550);--navy:#23386f;--coral:light-dark(#d9503a,#ff7d66);--side:light-dark(#e9ecf4,#252e47)}
+--line:light-dark(#e6dccb,#2c3550);--navy:#23386f;--coral:light-dark(#d9503a,#ff7d66);--side:light-dark(#e9ecf4,#252e47);--navyink:light-dark(#23386f,#c9d3f2)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Pretendard,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;overflow-x:clip}
 header{background:var(--navy);color:#fff;padding:28px 20px 22px}
@@ -30,7 +33,7 @@ main{padding:20px 16px 40px}
 .wrap.open{grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:20px}
 .floor{display:grid;grid-template-columns:110px minmax(0,1fr);background:var(--card);border-radius:22px;overflow:hidden;margin-bottom:14px}
 .fl{background:var(--side);display:flex;flex-direction:column;align-items:center;justify-content:flex-start;padding:18px 6px;text-align:center}
-.fl b{font-size:44px;line-height:1;font-weight:900;color:light-dark(var(--navy),#c9d3f2)}
+.fl b{font-size:44px;line-height:1;font-weight:900;color:var(--navyink)}
 .fl span{font-size:14px;font-weight:800;color:var(--coral);margin-top:6px}
 .fl small{font-size:13px;color:var(--sub);margin-top:4px}
 .grp{padding:14px 18px 4px}
@@ -78,7 +81,7 @@ footer a{color:var(--coral)}
 .cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
 .card{background:var(--card);border-radius:18px;padding:16px 18px}
 .card h3{margin:0 0 4px;font-size:13px;color:var(--sub);font-weight:700}
-.card .num{font-size:24px;font-weight:900;line-height:1.25;color:light-dark(var(--navy),#c9d3f2)}
+.card .num{font-size:24px;font-weight:900;line-height:1.25;color:var(--navyink)}
 .card p{margin:4px 0 0;font-size:14px}
 .card small{display:block;margin-top:6px;font-size:12.5px;color:var(--sub);line-height:1.5}
 .card.now{outline:3px solid var(--coral)}
@@ -104,7 +107,38 @@ footer a{color:var(--coral)}
 .day.today b::after{content:" 오늘";color:var(--coral);font-size:12px}
 h2.sec{max-width:1240px;margin:22px auto 10px;font-size:20px;font-weight:900}
 @media(max-width:900px){.cards{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:460px){.cards{grid-template-columns:minmax(0,1fr)}.day{grid-template-columns:84px minmax(0,1fr)}}
+@media(max-width:560px){.cards{gap:8px}.card{padding:12px 14px;border-radius:14px}.card .num{font-size:19px}.card small{font-size:12px}.card.wide{grid-column:1/-1}.day{grid-template-columns:84px minmax(0,1fr)}}
+@media(max-width:350px){.card .num{font-size:17px}}
+.card .num,.card p{overflow-wrap:anywhere}
+.jump{position:sticky;top:0;z-index:4;background:var(--bg);display:flex;gap:6px;overflow-x:auto;padding:8px 12px;scrollbar-width:none;border-bottom:1px solid var(--line)}
+.jump::-webkit-scrollbar,.tabs::-webkit-scrollbar{display:none}
+.jump button{flex:0 0 auto;font:inherit;font-size:14px;font-weight:700;min-height:40px;padding:0 14px;border-radius:20px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+.jump button:first-child{margin-left:auto}.jump button:last-child{margin-right:auto}
+.jump button:focus-visible{outline:3px solid var(--coral);outline-offset:2px}
+#park,#gate,#ev,#maptitle{scroll-margin-top:64px}
+aside{top:64px}
+.same button{min-height:40px}
+@media(max-width:760px){
+ header{padding:20px 16px 16px}
+ main{padding:14px 12px 40px}
+ .bar input{width:100%}
+ .tabs{flex-wrap:nowrap;overflow-x:auto;width:100%;scrollbar-width:none}
+ .tabs button{flex:0 0 auto}
+ .t,.wrap.open .t{font-size:15px;min-height:44px;padding:6px 14px}
+ .wrap.open .fl b{font-size:30px}
+ .wrap.open .floor{grid-template-columns:74px minmax(0,1fr)}
+ .wrap.open{padding-bottom:62vh}
+ .grp{padding:12px 12px 2px}
+ aside{top:auto}
+ .panel{padding:16px 16px 28px}
+ .close{position:sticky;top:0;z-index:1}
+ .fold{padding:0 14px}
+ .fold summary{font-size:16px}
+ .fold table{font-size:14px}
+ .calc label{flex:1 1 100%}
+ .calc select{width:100%}
+ h2.sec{margin:18px auto 8px;font-size:18px}
+}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
@@ -115,15 +149,16 @@ h2.sec{max-width:1240px;margin:22px auto 10px;font-size:20px;font-weight:900}
 <p>주차, 영업시간, 날짜별 행사는 바로 아래에, 층별 매장은 그 밑에 있어요. 매장을 누르면 층, 분야, 오픈 할인이 나와요.</p>
 <div class="bar"><input id="q" type="search" placeholder="매장 이름 찾기" aria-label="매장 이름 찾기"><div class="tabs" id="tabs"></div></div>
 </div></header>
+<nav class="jump" id="jump" aria-label="바로 가기"><button data-go="park">주차비</button><button data-go="gate">주차장 입구</button><button data-go="ev">날짜별 행사</button><button data-go="maptitle">층별 매장</button></nav>
 <main><section class="info" aria-label="가기 전에 볼 것">
 <div class="cards">
 <div class="card"><h3>영업시간</h3><div class="num">10:00~22:00</div><small>정식 오픈 뒤 시간(동양일보·충청매일 12/17). 이마트도 10:00~22:00(공식 매장 안내). 매장마다 다를 수 있어요.</small></div>
 <div class="card"><h3>주차 요금</h3><div class="num">10분 500원</div><small>하루 최대 30,000원. 2만원 이상 사면 1~4시간 무료(공식 주차 안내, 12/19 확인).</small></div>
 <div class="card" id="tmp"><h3>오늘 임시주차장</h3><div class="num" id="tmpn">날짜 확인 중</div><small id="tmps">율량주차타워 12/18~27·1/1~3, 신흥고 12/19~20·12/26~27·1/2~3</small></div>
-<div class="card"><h3>버스 정류장</h3><p><b>동양일보.엔포드호텔.스타필드빌리지</b></p><small>101, 105, 109(급행), 111, 112, 114, 115, 500, 512, 813, 844, 851, 852, 871, 915 (공식 오시는 길, 12/19 확인)</small></div>
+<div class="card wide"><h3>버스 정류장</h3><p><b>동양일보.엔포드호텔.스타필드빌리지</b></p><small>101, 105, 109(급행), 111, 112, 114, 115, 500, 512, 813, 844, 851, 852, 871, 915 (공식 오시는 길, 12/19 확인)</small></div>
 </div>
 
-<details class="fold" open><summary>주차비 얼마 나올까 (공순이식 계산기)</summary><div class="body">
+<details class="fold" id="park" open><summary>주차비 얼마 나올까 (공순이식 계산기)</summary><div class="body">
 <div class="calc">
 <label>오늘 산 금액<select id="buy"><option value="0">2만원 미만</option><option value="1">2만원 이상 ~ 3만원 미만</option><option value="2">3만원 이상 ~ 5만원 미만</option><option value="3">5만원 이상 ~ 7만원 미만</option><option value="4">7만원 이상</option></select></label>
 <label>머문 시간<select id="stay"></select></label>
@@ -140,7 +175,7 @@ h2.sec{max-width:1240px;margin:22px auto 10px;font-size:20px;font-weight:900}
 <p class="src">출처: 스타필드 빌리지 청주 공식 홈페이지 주차 안내·FAQ (2026년 12월 19일 확인)</p>
 </div></details>
 
-<details class="fold"><summary>주차장 어디로 들어가나</summary><div class="body">
+<details class="fold" id="gate"><summary>주차장 어디로 들어가나</summary><div class="body">
 <ul>
 <li><b>큰길 쪽 모서리 입구는 호텔 전용(B2)</b>이에요. 쇼핑하러 온 차가 들어가면 요금이 따로 붙어요.</li>
 <li><b>쇼핑몰 지하주차장(B1~B2)</b> 입구는 건물 뒤편이에요. 신흥고 쪽 길에서 건물과 야외주차 A 사이로 들어가고, 나오는 곳은 따로 있어요.</li>
@@ -152,7 +187,7 @@ h2.sec{max-width:1240px;margin:22px auto 10px;font-size:20px;font-weight:900}
 <p class="src">공식 주차 안내도를 보고 글로 옮긴 거예요. 직접 대 보고 쓴 건 아니에요. (2026년 12월 19일 확인)</p>
 </div></details>
 
-<details class="fold"><summary>날짜별 행사</summary><div class="body" id="days"></div></details>
+<details class="fold" id="ev"><summary>날짜별 행사</summary><div class="body" id="days"></div></details>
 
 <details class="fold"><summary>쉬는 날, 오는 길, 반려동물</summary><div class="body">
 <ul>
@@ -164,7 +199,7 @@ h2.sec{max-width:1240px;margin:22px auto 10px;font-size:20px;font-weight:900}
 <p class="src">출처: 공식 홈페이지 오시는 길·FAQ (2026년 12월 19일 확인)</p>
 </div></details>
 </section>
-<h2 class="sec">층별 매장 안내</h2>
+<h2 class="sec" id="maptitle">층별 매장 안내</h2>
 <div class="wrap" id="wrap">
 <section id="map" aria-label="층별 매장"></section>
 <aside aria-live="polite"><div class="panel" id="panel"></div></aside>
@@ -270,6 +305,8 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&cur!==null)hide()})
 drawMap();
 
 // ---- 가기 전에 볼 것 ----
+document.getElementById('jump').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const el=document.getElementById(b.dataset.go);if(!el)return;if(el.tagName==='DETAILS')el.open=true;
+ el.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth',block:'start'})});
 const kst=new Date(new Date().toLocaleString('en-US',{timeZone:'Asia/Seoul'}));
 const ymd=d=>d.getFullYear()*10000+(d.getMonth()+1)*100+d.getDate(),today=ymd(kst);
 const inR=(a,b)=>today>=a&&today<=b;
